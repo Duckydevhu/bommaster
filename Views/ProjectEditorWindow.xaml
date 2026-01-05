@@ -1,0 +1,22 @@
+﻿<Window x:Class="BomMaster.Views.ProjectEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Új Projekt Létrehozása" Height="420" Width="400" WindowStartupLocation="CenterScreen">
+    <Grid Margin="15">
+        <StackPanel>
+            <Label Content="Projekt Neve (pl. Nagy Átalakítás):" FontWeight="Bold"/>
+            <TextBox x:Name="TxtName" Margin="0,0,0,10" Padding="5"/>
+
+            <Label Content="Megrendelő (pl. Kovács Kft.):" FontWeight="Bold"/>
+            <TextBox x:Name="TxtCustomer" Margin="0,0,0,10" Padding="5"/>
+
+            <Label Content="Felelős:" FontWeight="Bold"/>
+            <TextBox x:Name="TxtResponsible" Margin="0,0,0,10" Padding="5"/>
+
+            <Label Content="Leírás:" FontWeight="Bold"/>
+            <TextBox x:Name="TxtDescription" Margin="0,0,0,20" Padding="5" Height="60" TextWrapping="Wrap"/>
+
+            <Button Content="Létrehozás Mentése" Click="BtnSave_Click" Background="#673AB7" Foreground="White" FontWeight="Bold" Padding="10"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,90 @@
+﻿<Window x:Class="BomMaster.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BomMaster"
+        xmlns:vm="clr-namespace:BomMaster.ViewModels" 
+        mc:Ignorable="d"
+        Title="BOM Master - Anyagjegyzék Kezelő" Height="500" Width="900"
+        Closing="Window_Closing">
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <TabControl Margin="5">
+
+        <TabItem Header=" 📁 Projektek ">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                    <Button Content="✨ Új Projekt" Click="BtnNewProject_Click" Padding="10,5" Margin="0,0,10,0" Background="#673AB7" Foreground="White" FontWeight="Bold"/>
+                    <Button Content="📂 Megnyitás" Click="BtnOpenProject_Click" Padding="10,5" Margin="0,0,10,0" Background="#FF9800" Foreground="White"/>
+                    <Button Content="❌ Törlés" Click="BtnDeleteProject_Click" Padding="10,5" Background="#F44336" Foreground="White"/>
+                    <Label Content="Keresés:" VerticalAlignment="Center" Margin="20,0,5,0" FontWeight="Bold"/>
+                    <TextBox x:Name="TxtProjectSearch" Width="200" Padding="5" VerticalAlignment="Center" TextChanged="TxtProjectSearch_TextChanged"/>
+                </StackPanel>
+
+                <DataGrid x:Name="ProjectsGrid" 
+                          Grid.Row="1" 
+                          ItemsSource="{Binding Projects}"
+                          MouseDoubleClick="BtnOpenProject_Click"
+                          IsReadOnly="True"
+                          AutoGenerateColumns="False" 
+                          GridLinesVisibility="Horizontal"
+                          RowBackground="White" AlternatingRowBackground="#F5F5F5">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40"/>
+                        <DataGridTextColumn Header="Projekt Neve" Binding="{Binding Name}" Width="*" FontWeight="Bold"/>
+                        <DataGridTextColumn Header="Megrendelő" Binding="{Binding Customer}" Width="150"/>
+                        <DataGridTextColumn Header="Felelős" Binding="{Binding Responsible}" Width="150"/>
+                        <DataGridTextColumn Header="Dátum" Binding="{Binding CreatedDate, StringFormat=yyyy.MM.dd}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header=" 🔩 Cikktörzs ">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+                    <Button Content="➕ Új Cikk" Click="BtnNewArticle_Click" Padding="10,5" Margin="0,0,10,0" Background="#4CAF50" Foreground="White" FontWeight="Bold"/>
+                    <Button Content="📥 Import" Click="BtnImport_Click" Padding="10,5" Margin="0,0,5,0" Background="#2196F3" Foreground="White"/>
+                    <Button Content="📤 Export" Click="BtnExport_Click" Padding="10,5" Margin="0,0,10,0" Background="#00BCD4" Foreground="White"/>
+                    <Button Content="❌ Törlés" Click="BtnDelete_Click" Padding="10,5" Margin="0,0,10,0" Background="#F44336" Foreground="White"/>
+                    <Label Content="Keresés:" VerticalAlignment="Center" Margin="20,0,5,0" FontWeight="Bold"/>
+                    <TextBox x:Name="TxtArticleSearch" Width="150" Padding="5" VerticalAlignment="Center" TextChanged="TxtArticleSearch_TextChanged"/>
+                    <TextBlock Text="💡 Tipp: Dupla klikk a soron a szerkesztéshez!" VerticalAlignment="Center" Foreground="Gray" FontStyle="Italic" Margin="10,0,0,0"/>
+                </StackPanel>
+
+                <DataGrid x:Name="ArticlesGrid"
+                          Grid.Row="1" 
+                          ItemsSource="{Binding Articles}"
+                          MouseDoubleClick="DataGrid_MouseDoubleClick"
+                          IsReadOnly="True"
+                          AutoGenerateColumns="False" 
+                          CanUserAddRows="False"
+                          GridLinesVisibility="Horizontal"
+                          HeadersVisibility="Column"
+                          RowBackground="White" AlternatingRowBackground="#F5F5F5">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                        <DataGridTextColumn Header="Cikkszám" Binding="{Binding Sku}" Width="100" FontWeight="Bold"/>
+                        <DataGridTextColumn Header="Megnevezés" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="Ár (Ft)" Binding="{Binding Price}" Width="80"/>
+                        <DataGridTextColumn Header="Leírás" Binding="{Binding Description}" Width="150"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+    </TabControl>
+</Window>
